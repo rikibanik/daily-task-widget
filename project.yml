@@ -1,0 +1,64 @@
+name: DailyTasks
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  DailyTasksApp:
+    type: application
+    platform: iOS
+    dependencies:
+      - target: DailyTasksWidget
+        embed: true
+    sources:
+      - path: ContentView.swift
+      - path: DailyTasksApp
+        excludes:
+          - Info.plist
+          - "*.entitlements"
+      - path: Shared
+    info:
+      path: DailyTasksApp/Info.plist
+    entitlements:
+      path: DailyTasksApp/DailyTasksApp.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.dailytasks
+        PRODUCT_NAME: DailyTasks
+        INFOPLIST_FILE: DailyTasksApp/Info.plist
+        CODE_SIGN_ENTITLEMENTS: DailyTasksApp/DailyTasksApp.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+  DailyTasksWidget:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: DailyTasksWidget
+        excludes:
+          - Info.plist
+          - "*.entitlements"
+      - path: Shared
+    info:
+      path: DailyTasksWidget/Info.plist
+    entitlements:
+      path: DailyTasksWidget/DailyTasksWidget.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.dailytasks.widget
+        PRODUCT_NAME: DailyTasksWidget
+        INFOPLIST_FILE: DailyTasksWidget/Info.plist
+        CODE_SIGN_ENTITLEMENTS: DailyTasksWidget/DailyTasksWidget.entitlements
+        GENERATE_INFOPLIST_FILE: NO
+        SKIP_INSTALL: YES
+schemes:
+  DailyTasks:
+    build:
+      targets:
+        DailyTasksApp: all
+    run:
+      config: Debug
